@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Examen - Clasificación de Materiales Didácticos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="timer" class="timer hidden">
+    <span>Tiempo restante: </span>
+    <span id="timer-text">20:00</span>
+  </div>
+
+  <main class="app-container">
+    <header class="main-header">
+      <h1>Examen sobre Clasificación de Materiales Didácticos</h1>
+      <p class="subtitle">Licenciatura en Educación</p>
+      <p id="student-label" class="student-label"></p>
+    </header>
+
+    <!-- PANTALLA DE REGLAS + ACCESO -->
+    <section id="rules-screen" class="screen active">
+      <div class="card">
+        <h2>Reglas del examen</h2>
+        <ul class="rules-list">
+          <li>El examen solo se puede realizar una vez por navegador, salvo que un docente lo desbloquee con contraseña.</li>
+          <li>Tiempo máximo: <strong>20 minutos</strong>.</li>
+          <li>Una vez iniciado el examen, el tiempo no se detiene.</li>
+          <li>Contraseña inicial de acceso de alumno: <strong>alumno</strong>.</li>
+          <li>Lee con atención cada pregunta antes de responder.</li>
+        </ul>
+      </div>
+
+      <!-- Acceso de alumno (primera vez o tras desbloqueo docente) -->
+      <div id="student-access-screen" class="card hidden">
+        <h2>Acceso de alumno</h2>
+        <p>Introduce la contraseña de alumno para comenzar el proceso de inicio del examen.</p>
+        <form id="student-access-form" class="form-inline">
+          <label for="student-password">Contraseña de alumno:</label>
+          <input type="password" id="student-password" required />
+          <button type="submit" class="primary-btn">Ingresar</button>
+        </form>
+        <p id="student-access-error" class="error-message"></p>
+      </div>
+
+      <!-- Examen bloqueado: solo docente puede desbloquear -->
+      <div id="teacher-lock-screen" class="card hidden">
+        <h2>Examen bloqueado</h2>
+        <p>Este examen ya ha sido contestado al menos una vez en este navegador.</p>
+        <p>Para permitir un nuevo intento, un docente debe desbloquearlo.</p>
+        <form id="teacher-lock-form" class="form-inline">
+          <label for="teacher-lock-password">Contraseña de docente:</label>
+          <input type="password" id="teacher-lock-password" required />
+          <button type="submit" class="primary-btn">Desbloquear</button>
+        </form>
+        <p id="teacher-lock-error" class="error-message"></p>
+      </div>
+    </section>
+
+    <!-- PANTALLA DE NOMBRE DE ALUMNO -->
+    <section id="name-screen" class="screen hidden">
+      <div class="card">
+        <h2>Datos del alumno</h2>
+        <p>Antes de iniciar, escribe tu nombre completo.</p>
+        <form id="name-form">
+          <label for="student-name">Nombre completo:</label>
+          <input type="text" id="student-name" autocomplete="off" />
+          <button type="submit" class="primary-btn">Comenzar examen</button>
+        </form>
+        <p id="name-error" class="error-message"></p>
+      </div>
+    </section>
+
+    <!-- PANTALLA DEL EXAMEN -->
+    <section id="exam-screen" class="screen hidden">
+      <div class="card">
+        <h2>Preguntas del examen</h2>
+        <p class="hint">
+          Responde cada pregunta y pulsa <strong>“Revisar respuesta”</strong> para ver tu retroalimentación inmediata.
+        </p>
+        <div id="questions-container"></div>
+
+        <div class="exam-actions">
+          <button id="finish-exam-btn" class="primary-btn">Enviar examen</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA DE RESULTADOS -->
+    <section id="result-screen" class="screen hidden">
+      <div class="card">
+        <h2>Resultados del examen</h2>
+        <p id="result-student-name"></p>
+        <p id="result-score" class="result-score"></p>
+        <p id="result-summary"></p>
+        <p id="result-message" class="result-message"></p>
+
+        <div class="divider"></div>
+
+        <h3>Repetir examen (solo docente)</h3>
+        <p>
+          Para habilitar un nuevo intento en este mismo navegador, el docente debe introducir su contraseña.
+        </p>
+        <form id="teacher-result-form" class="form-inline">
+          <label for="teacher-result-password">Contraseña de docente:</label>
+          <input type="password" id="teacher-result-password" />
+          <button type="submit" class="secondary-btn">Desbloquear nuevo intento</button>
+        </form>
+        <p id="teacher-result-error" class="error-message"></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
